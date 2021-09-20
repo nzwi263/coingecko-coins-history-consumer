@@ -1,0 +1,51 @@
+service: riskbloq-ahf
+
+provider:
+  name: aws
+  runtime: python3.8
+  timeout: 30
+  region: ${opt:AWS_REGION}
+  stage: ${opt:ENV_STAGE}
+  tracing:
+    lambda: true
+  iamRoleStatements:
+    - Effect: "Allow"
+      Action:
+        - xray:PutTraceSegments
+        - xray:PutTelemetryRecords
+      Resource: "*"
+    - Effect: "Allow"
+      Action:
+        - s3:PutObject
+      Resource: "arn:aws:s3:::${opt:TARGET_S3_BUCKET}/*"
+
+functions:
+  assets-history:
+    handler: handler.init_consumer
+    environment:
+      TARGET_S3_BUCKET: ${opt:TARGET_S3_BUCKET}
+      TARGET_S3_BUCKET_ASSETS_HISTORY_PATH: ${opt:TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}
+    events:
+      - sqs:
+          arn:
+            Fn::GetAtt:
+              - assetsHistoryQueue
+              - Arn
+          batchSize: 1
+
+resources:
+  Resources:
+    assetsHistoryQueue:
+      Type: "AWS::SQS::Queue"
+      Properties:
+        RedrivePolicy:
+          deadLetterTargetArn:
+            "Fn::GetAtt":
+              - assetsHistoryDeadLetterQueue
+              - Arn
+          maxReceiveCount: 1
+    assetsHistoryDeadLetterQueue:
+      Type: "AWS::SQS::Queue"
+
+plugins:
+  - serverless-python-requirements
