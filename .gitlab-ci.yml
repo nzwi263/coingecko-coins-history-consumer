@@ -66,3 +66,259 @@ remove_us_east_2_development:
   environment: us-east-2/development
   only:
     - remove/us-east-2/development
+
+deploy_us_west_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: us-west-1/development
+  only:
+    - us-west-1/development
+
+remove_us_west_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: us-west-1/development
+  only:
+    - remove/us-west-1/development
+
+deploy_us_west_2_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: us-west-2/development
+  only:
+    - us-west-2/development
+
+remove_us_west_2_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: us-west-2/development
+  only:
+    - remove/us-west-2/development
+
+deploy_af_south_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: af-south-1/development
+  only:
+    - af-south-1/development
+
+remove_af_south_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: af-south-1/development
+  only:
+    - remove/af-south-1/development
+
+deploy_ca_central_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: ca-central-1/development
+  only:
+    - ca-central-1/development
+
+remove_ca_central_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: ca-central-1/development
+  only:
+    - remove/ca-central-1/development
+
+deploy_eu_central_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-central-1/development
+  only:
+    - eu-central-1/development
+
+remove_eu_central_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-central-1/development
+  only:
+    - remove/eu-central-1/development
+
+deploy_eu_west_2_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-west-2/development
+  only:
+    - eu-west-2/development
+
+remove_eu_west_2_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-west-2/development
+  only:
+    - remove/eu-west-2/development
+
+deploy_eu_west_3_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-west-3/development
+  only:
+    - eu-west-3/development
+
+remove_eu_west_3_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: eu-west-3/development
+  only:
+    - remove/eu-west-3/development
+
+deploy_ap_south_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: ap-south-1/development
+  only:
+    - ap-south-1/development
+
+remove_ap_south_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+    - serverless plugin install -n serverless-python-requirements
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+  environment: ap-south-1/development
+  only:
+    - remove/ap-south-1/development
