@@ -131,7 +131,7 @@ remove_us_west_2_development:
   only:
     - remove/us-west-2/development
 
-deploy_af_south_1_development:
+deploy_ap_southeast_1_development:
   stage: deploy
   before_script:
     - echo "Configuring container"
@@ -143,11 +143,11 @@ deploy_af_south_1_development:
   script:
     - echo "Deploying dev stack"
     - serverless deploy --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
-  environment: af-south-1/development
+  environment: ap-southeast-1/development
   only:
-    - af-south-1/development
+    - ap-southeast-1/development
 
-remove_af_south_1_development:
+remove_ap_southeast_1_development:
   stage: deploy
   before_script:
     - echo "Configuring container"
@@ -159,9 +159,9 @@ remove_af_south_1_development:
   script:
     - echo "Removing dev stack"
     - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
-  environment: af-south-1/development
+  environment: ap-southeast-1/development
   only:
-    - remove/af-south-1/development
+    - remove/ap-southeast-1/development
 
 deploy_ca_central_1_development:
   stage: deploy
