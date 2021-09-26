@@ -3,7 +3,7 @@ service: riskbloq-ahf
 provider:
   name: aws
   runtime: python3.8
-  timeout: 30
+  timeout: 60
   region: ${opt:AWS_REGION}
   stage: ${opt:ENV_STAGE}
   layers:
