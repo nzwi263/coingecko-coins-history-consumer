@@ -4,10 +4,10 @@ provider:
   name: aws
   runtime: python3.8
   timeout: 60
-  region: ${opt:AWS_REGION}
+  region: ${param:AWS_REGION}
   stage: dev
   layers:
-    - arn:aws:lambda:${opt:AWS_REGION}:770693421928:layer:Klayers-python38-requests:20
+    - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-python38-requests:20
   tracing:
     lambda: true
   iamRoleStatements:
@@ -19,14 +19,14 @@ provider:
     - Effect: "Allow"
       Action:
         - s3:PutObject
-      Resource: "arn:aws:s3:::${opt:TARGET_S3_BUCKET}/*"
+      Resource: "arn:aws:s3:::${param:TARGET_S3_BUCKET}/*"
 
 functions:
   assets-history:
     handler: handler.init_consumer
     environment:
-      TARGET_S3_BUCKET: ${opt:TARGET_S3_BUCKET}
-      TARGET_S3_BUCKET_ASSETS_HISTORY_PATH: ${opt:TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}
+      TARGET_S3_BUCKET: ${param:TARGET_S3_BUCKET}
+      TARGET_S3_BUCKET_ASSETS_HISTORY_PATH: ${param:TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}
     events:
       - sqs:
           arn:
