@@ -5,7 +5,7 @@ provider:
   runtime: python3.8
   timeout: 60
   region: ${opt:AWS_REGION}
-  stage: ${opt:ENV_STAGE}
+  stage: ${opt:ENV_STAGE, 'dev'}
   layers:
     - arn:aws:lambda:${opt:AWS_REGION}:770693421928:layer:Klayers-python38-requests:20
   tracing:
