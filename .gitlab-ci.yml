@@ -94,7 +94,7 @@ remove_us_west_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --ENV_STAGE $ENV_STAGE --AWS_REGION $AWS_REGION --TARGET_S3_BUCKET $TARGET_S3_BUCKET --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH $TARGET_S3_BUCKET_ASSETS_HISTORY_PATH --verbose
+    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --verbose
   environment: us-west-1/development
   only:
     - remove/us-west-1/development
