@@ -11,7 +11,7 @@ provider:
     - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-python38-requests:20
   tracing:
     lambda: true
-  iamRoleStatements:
+  iam.role.statements:
     - Effect: "Allow"
       Action:
         - xray:PutTraceSegments
