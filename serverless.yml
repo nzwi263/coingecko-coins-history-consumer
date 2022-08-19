@@ -1,5 +1,6 @@
 service: riskbloq-ahf
 deprecationNotificationMode: error
+configValidationMode: error
 
 provider:
   name: aws
