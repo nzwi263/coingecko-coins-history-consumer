@@ -1,4 +1,5 @@
 service: riskbloq-ahf
+deprecationNotificationMode: warn
 
 provider:
   name: aws
