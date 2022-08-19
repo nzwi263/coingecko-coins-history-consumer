@@ -11,7 +11,8 @@ import os
 import logging
 
 # coingecko_helper.py
-COIN_GECKO_COINS_HISTORY_BASE_URL = 'https://api.coingecko.com/api/v3/coins/'
+COIN_GECKO_COINS_HISTORY_BASE_URL = 'https://pro-api.coingecko.com/api/v3/coins/'
+COIN_GECKO_API_KEY = os.getenv('COIN_GECKO_API_KEY', 'not_provided')
 
 # model.py
 LOG_LEVEL = logging.DEBUG

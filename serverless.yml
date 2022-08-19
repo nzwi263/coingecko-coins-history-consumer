@@ -27,6 +27,7 @@ functions:
     environment:
       TARGET_S3_BUCKET: ${param:TARGET_S3_BUCKET}
       TARGET_S3_BUCKET_ASSETS_HISTORY_PATH: ${param:TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}
+      COIN_GECKO_API_KEY: ${param:COIN_GECKO_API_KEY}
     events:
       - sqs:
           arn:

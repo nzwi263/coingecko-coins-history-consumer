@@ -27,7 +27,8 @@ def get_assets_history(data):
         logger.debug('Starting - get_assets_history')
         logger.debug(data)
         url = COIN_GECKO_COINS_HISTORY_BASE_URL + \
-            data['assetName'] + '/history?date=' + data['date']
+            data['assetName'] + '/history?date=' + data['date'] + \
+            '&x_cg_pro_api_key=' + COIN_GECKO_API_KEY
 
         headers = {
             'accept': 'application/json'
