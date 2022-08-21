@@ -302,6 +302,8 @@ deploy_ap_south_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
+    - python -V
+    - pip cache remove *
     - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=ap-south-1" --param="TARGET_S3_BUCKET=dev.riskbloq.com" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=data/assets_history/" --param="COIN_GECKO_API_KEY=CG-VViM2HTfAvHfzt6e5bDFsd3k" --verbose
   environment: ap-south-1/development
   only:
