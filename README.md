@@ -21,6 +21,8 @@ https://github.com/serverless/examples/tree/master/aws-python-sqs-worker
 
 ## Serverless cmds
 
+Needs updating
+
 ```
 serverless plugin install -n serverless-python-requirements --ENV_STAGE dev --AWS_REGION 'us-east-1' --TARGET_S3_BUCKET 'dev.riskbloq.com' --TARGET_S3_BUCKET_ASSETS_HISTORY_PATH 'data/assets_history/'
 
