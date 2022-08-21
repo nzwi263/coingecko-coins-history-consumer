@@ -1,4 +1,4 @@
-image: nikolaik/python-nodejs:python3.8-nodejs16
+image: amaysim/serverless:3.21.0
 
 stages:
   - deploy
