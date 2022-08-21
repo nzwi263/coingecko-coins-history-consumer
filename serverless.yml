@@ -52,6 +52,3 @@ resources:
         VisibilityTimeout: 180
     assetsHistoryDeadLetterQueue:
       Type: "AWS::SQS::Queue"
-
-plugins:
-  - serverless-python-requirements
