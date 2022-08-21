@@ -314,10 +314,9 @@ remove_ap_south_1_development:
     - touch ~/.aws/config
     - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
     - cat $AWS_CLI_CONFIG >> ~/.aws/config
-    - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=ap-south-1" --param="TARGET_S3_BUCKET=dev.riskbloq.com" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=data/assets_history/" --param="COIN_GECKO_API_KEY=CG-VViM2HTfAvHfzt6e5bDFsd3k" --verbose
   environment: ap-south-1/development
   only:
     - remove/ap-south-1/development
