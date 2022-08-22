@@ -8,6 +8,7 @@ provider:
   timeout: 60
   layers:
     - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-p38-requests:5
+    - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-p38-aws-xray-sdk:7
   tracing:
     lambda: true
   iam:
