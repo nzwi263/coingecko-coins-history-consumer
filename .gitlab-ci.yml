@@ -14,7 +14,7 @@ deploy_us_east_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-east-1/development
   only:
     - us-east-1/development
@@ -30,7 +30,7 @@ remove_us_east_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-east-1/development
   only:
     - remove/us-east-1/development
@@ -46,7 +46,7 @@ deploy_us_east_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-east-2/development
   only:
     - us-east-2/development
@@ -62,7 +62,7 @@ remove_us_east_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-east-2/development
   only:
     - remove/us-east-2/development
@@ -78,7 +78,7 @@ deploy_us_west_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-west-1/development
   only:
     - us-west-1/development
@@ -94,7 +94,7 @@ remove_us_west_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-west-1/development
   only:
     - remove/us-west-1/development
@@ -110,7 +110,7 @@ deploy_us_west_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-west-2/development
   only:
     - us-west-2/development
@@ -126,7 +126,7 @@ remove_us_west_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: us-west-2/development
   only:
     - remove/us-west-2/development
@@ -142,7 +142,7 @@ deploy_ap_southeast_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: ap-southeast-1/development
   only:
     - ap-southeast-1/development
@@ -158,7 +158,7 @@ remove_ap_southeast_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: ap-southeast-1/development
   only:
     - remove/ap-southeast-1/development
@@ -174,7 +174,7 @@ deploy_ca_central_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: ca-central-1/development
   only:
     - ca-central-1/development
@@ -190,7 +190,7 @@ remove_ca_central_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: ca-central-1/development
   only:
     - remove/ca-central-1/development
@@ -206,7 +206,7 @@ deploy_eu_central_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-central-1/development
   only:
     - eu-central-1/development
@@ -222,7 +222,7 @@ remove_eu_central_1_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-central-1/development
   only:
     - remove/eu-central-1/development
@@ -238,7 +238,7 @@ deploy_eu_west_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-west-2/development
   only:
     - eu-west-2/development
@@ -254,7 +254,7 @@ remove_eu_west_2_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --param="ENV_STAGE=$ENV_STAGE" --param="AWS_REGION=$AWS_REGION" --param="TARGET_S3_BUCKET=$TARGET_S3_BUCKET" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=$TARGET_S3_BUCKET_ASSETS_HISTORY_PATH" --param="COIN_GECKO_API_KEY=$COIN_GECKO_API_KEY" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-west-2/development
   only:
     - remove/eu-west-2/development
@@ -270,7 +270,7 @@ deploy_eu_west_3_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Deploying dev stack"
-    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION='${AWS_REGION}'" --param="TARGET_S3_BUCKET='${TARGET_S3_BUCKET}'" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH='${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}'" --param="COIN_GECKO_API_KEY='${COIN_GECKO_API_KEY}'" --verbose
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-west-3/development
   only:
     - eu-west-3/development
@@ -286,7 +286,7 @@ remove_eu_west_3_development:
     - serverless plugin install -n serverless-python-requirements
   script:
     - echo "Removing dev stack"
-    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION='${AWS_REGION}'" --param="TARGET_S3_BUCKET='${TARGET_S3_BUCKET}'" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH='${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}'" --param="COIN_GECKO_API_KEY='${COIN_GECKO_API_KEY}'" --verbose
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_ASSETS_HISTORY_PATH=${TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
   environment: eu-west-3/development
   only:
     - remove/eu-west-3/development
