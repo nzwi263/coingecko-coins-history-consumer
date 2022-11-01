@@ -3,6 +3,36 @@ image: amaysim/serverless:3.21.0
 stages:
   - deploy
 
+deploy_eu_west_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+  script:
+    - echo "Deploying dev stack"
+    - serverless deploy --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_COINS_HISTORY_PATH=${TARGET_S3_BUCKET_COINS_HISTORY_PATH}" --param="MONGODB_RSKYCLUSTER_REGION=${MONGODB_RSKYCLUSTER_REGION}" --param="MONGODB_RSKYCLUSTER_DATA_API_APP_ID=${MONGODB_RSKYCLUSTER_DATA_API_APP_ID}" --param="MONGODB_RSKYCLUSTER_DATA_API_KEY=${MONGODB_RSKYCLUSTER_DATA_API_KEY}" --param="MONGODB_RSKYCLUSTER_DATA_SOURCE=${MONGODB_RSKYCLUSTER_DATA_SOURCE}" --param="MONGODB_RSKYCLUSTER_DATABASE=${MONGODB_RSKYCLUSTER_DATABASE}" --param="MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION=${MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
+  environment: eu-west-1/development
+  only:
+    - eu-west-1/development
+
+remove_eu_west_1_development:
+  stage: deploy
+  before_script:
+    - echo "Configuring container"
+    - mkdir ~/.aws && touch ~/.aws/credentials
+    - touch ~/.aws/config
+    - cat $AWS_CLI_CREDENTIALS >> ~/.aws/credentials
+    - cat $AWS_CLI_CONFIG >> ~/.aws/config
+  script:
+    - echo "Removing dev stack"
+    - serverless remove --stage $ENV_STAGE --region $AWS_REGION --param="AWS_REGION=${AWS_REGION}" --param="TARGET_S3_BUCKET=${TARGET_S3_BUCKET}" --param="TARGET_S3_BUCKET_COINS_HISTORY_PATH=${TARGET_S3_BUCKET_COINS_HISTORY_PATH}" --param="MONGODB_RSKYCLUSTER_REGION=${MONGODB_RSKYCLUSTER_REGION}" --param="MONGODB_RSKYCLUSTER_DATA_API_APP_ID=${MONGODB_RSKYCLUSTER_DATA_API_APP_ID}" --param="MONGODB_RSKYCLUSTER_DATA_API_KEY=${MONGODB_RSKYCLUSTER_DATA_API_KEY}" --param="MONGODB_RSKYCLUSTER_DATA_SOURCE=${MONGODB_RSKYCLUSTER_DATA_SOURCE}" --param="MONGODB_RSKYCLUSTER_DATABASE=${MONGODB_RSKYCLUSTER_DATABASE}" --param="MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION=${MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION}" --param="COIN_GECKO_API_KEY=${COIN_GECKO_API_KEY}" --verbose
+  environment: eu-west-1/development
+  only:
+    - remove/eu-west-1/development
+
 deploy_us_east_1_development:
   stage: deploy
   before_script:
