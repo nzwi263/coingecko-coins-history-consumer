@@ -1,4 +1,4 @@
-service: riskbloq-ahf
+service: riskbloq-coin-history
 deprecationNotificationMode: warn
 configValidationMode: error
 
@@ -25,31 +25,37 @@ provider:
           Resource: "arn:aws:s3:::${param:TARGET_S3_BUCKET}/*"
 
 functions:
-  assets-history:
+  coins-history:
     handler: handler.init_consumer
     environment:
       TARGET_S3_BUCKET: ${param:TARGET_S3_BUCKET}
-      TARGET_S3_BUCKET_ASSETS_HISTORY_PATH: ${param:TARGET_S3_BUCKET_ASSETS_HISTORY_PATH}
+      TARGET_S3_BUCKET_COINS_HISTORY_PATH: ${param:TARGET_S3_BUCKET_COINS_HISTORY_PATH}
       COIN_GECKO_API_KEY: ${param:COIN_GECKO_API_KEY}
+      MONGODB_RSKYCLUSTER_REGION: ${param:MONGODB_RSKYCLUSTER_REGION}
+      MONGODB_RSKYCLUSTER_DATA_API_APP_ID: ${param:MONGODB_RSKYCLUSTER_DATA_API_APP_ID}
+      MONGODB_RSKYCLUSTER_DATA_API_KEY: ${param:MONGODB_RSKYCLUSTER_DATA_API_KEY}
+      MONGODB_RSKYCLUSTER_DATA_SOURCE: ${param:MONGODB_RSKYCLUSTER_DATA_SOURCE}
+      MONGODB_RSKYCLUSTER_DATABASE: ${param:MONGODB_RSKYCLUSTER_DATABASE}
+      MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION: ${param:MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION}
     events:
       - sqs:
           arn:
             Fn::GetAtt:
-              - assetsHistoryQueue
+              - coinsHistoryQueue
               - Arn
           batchSize: 1
 
 resources:
   Resources:
-    assetsHistoryQueue:
+    coinsHistoryQueue:
       Type: "AWS::SQS::Queue"
       Properties:
         RedrivePolicy:
           deadLetterTargetArn:
             "Fn::GetAtt":
-              - assetsHistoryDeadLetterQueue
+              - coinsHistoryDeadLetterQueue
               - Arn
           maxReceiveCount: 1
         VisibilityTimeout: 180
-    assetsHistoryDeadLetterQueue:
+    coinsHistoryDeadLetterQueue:
       Type: "AWS::SQS::Queue"

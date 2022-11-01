@@ -25,11 +25,11 @@ def test_handler_init_consumer():
                        [
                            {
                                "assetName": "bitcoin",
-                               "date": "01-05-2021"
+                               "date": "31-10-2022"
                            },
                            {
                                "assetName": "sak3",
-                               "date": "01-05-2021"
+                               "date": "31-10-2022"
                            }
                        ]
                    ),
