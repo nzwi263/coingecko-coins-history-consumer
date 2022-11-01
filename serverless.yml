@@ -5,7 +5,7 @@ configValidationMode: error
 provider:
   name: aws
   runtime: python3.8
-  timeout: 450
+  timeout: 900
   layers:
     - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-p38-requests:5
     - arn:aws:lambda:${param:AWS_REGION}:770693421928:layer:Klayers-p38-aws-xray-sdk:7
@@ -56,6 +56,6 @@ resources:
               - coinsHistoryDeadLetterQueue
               - Arn
           maxReceiveCount: 1
-        VisibilityTimeout: 1800
+        VisibilityTimeout: 7200
     coinsHistoryDeadLetterQueue:
       Type: "AWS::SQS::Queue"
