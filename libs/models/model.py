@@ -56,6 +56,11 @@ class Model:
             except Exception as e:
                 # write file to s3 failed
                 logger.exception(e)
+
+                # add record to mongodb and validate response
+                mongodb_insert_many([assetHistory], isFailedAsset=True)[
+                    "insertedIds"]
+
                 s3.Object(TARGET_S3_BUCKET,
                           f'{TARGET_S3_BUCKET_COINS_HISTORY_PATH}{assetDetails["date"]}/failed/{assetDetails["assetName"]}.json').put(Body=json.dumps(assetHistory))
 

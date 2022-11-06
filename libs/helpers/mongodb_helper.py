@@ -17,7 +17,7 @@ from aws_xray_sdk.core import xray_recorder
 
 
 @xray_recorder.capture('mongodb_helper_mongodb_insert_many')
-def mongodb_insert_many(data):
+def mongodb_insert_many(data, isFailedAsset=False):
     message = None
 
     print('Data received in mongodb_insert_many')
@@ -30,10 +30,15 @@ def mongodb_insert_many(data):
 
         print('Beginning of payload formatting')
 
+        target_collection = MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION
+
+        if isFailedAsset:
+            target_collection = MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_FAILED_COLLECTION
+
         payload = json.dumps({
             "dataSource": MONGODB_RSKYCLUSTER_DATA_SOURCE,
             "database": MONGODB_RSKYCLUSTER_DATABASE,
-            "collection": MONGODB_RSKYCLUSTER_COINGECKO_COINS_HISTORY_COLLECTION,
+            "collection": target_collection,
             "documents": data
         })
 
